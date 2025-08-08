@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Giảng Tương Tác: IELTS Writing Task 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .lesson-container {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 20px;
+        }
+        .slide-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .slide-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
+        .chart-image {
+            width: 100%;
+            height: auto;
+            margin: 20px auto;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: block;
+        }
+        .option-label {
+            display: block;
+            background-color: #edf2f7;
+            padding: 0.8rem 1.25rem;
+            margin-bottom: 0.75rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            font-size: 1rem;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+        .option-label:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-2px);
+        }
+        .option-input:checked + .option-label {
+            background-color: #63b3ed;
+            color: white;
+            border-color: #4299e1;
+            box-shadow: 0 4px 6px rgba(66, 153, 225, 0.3);
+        }
+        .option-input {
+            display: none;
+        }
+        .button {
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .button:hover:enabled {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .quiz-check-button {
+            background-color: #dc2626;
+            color: white;
+        }
+        .quiz-check-button:hover:enabled {
+            background-color: #b91c1c;
+        }
+        .lesson-nav-button {
+            background-color: #48bb78;
+            color: white;
+        }
+        .lesson-nav-button:hover:enabled {
+            background-color: #38a169;
+        }
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1rem;
+        }
+        .feedback-correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .feedback-incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .final-message {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d3748;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .restart-button {
+            background-color: #f6ad55;
+            color: white;
+            margin-top: 1rem;
+        }
+        .restart-button:hover:enabled {
+            background-color: #ed8936;
+        }
+    </style>
+</head>
+<body>
+    <div class="lesson-container">
+        <h1 class="text-3xl font-extrabold text-center text-gray-800 mb-6">Bài Giảng Tương Tác: IELTS Writing Task 1</h1>
+
+        <div id="lesson-slides">
+            <div id="slide-0" class="lesson-slide">
+                <h2 class="slide-title">Slide 1: Giới thiệu về Writing Task 1</h2>
+                <p class="slide-content">Chào mừng bạn đến với bài học về **IELTS Writing Task 1**. Đây là phần thi yêu cầu bạn mô tả một biểu đồ, đồ thị, bảng biểu, bản đồ hoặc quy trình trong khoảng **150 từ** và nên hoàn thành trong **20 phút**.</p>
+                <p class="slide-content">Mục tiêu của bạn là tóm tắt các thông tin chính, so sánh và đối chiếu các số liệu một cách khách quan, không đưa ra ý kiến cá nhân.</p>
+            </div>
+
+            <div id="slide-1" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 2: Các dạng bài phổ biến</h2>
+                <p class="slide-content">Có 6 dạng bài chính trong Writing Task 1:</p>
+                <ul class="list-disc list-inside slide-content">
+                    <li>**Line Graph:** Biểu đồ đường (thể hiện xu hướng theo thời gian).</li>
+                    <li>**Bar Chart:** Biểu đồ cột (so sánh các đối tượng).</li>
+                    <li>**Pie Chart:** Biểu đồ tròn (thể hiện tỷ lệ phần trăm).</li>
+                    <li>**Table:** Bảng số liệu.</li>
+                    <li>**Process Diagram:** Biểu đồ quy trình (mô tả các bước của một quy trình).</li>
+                    <li>**Map:** Bản đồ (so sánh sự thay đổi của một địa điểm).</li>
+                </ul>
+                <p class="slide-content">Hôm nay chúng ta sẽ tập trung vào các dạng biểu đồ số liệu.</p>
+            </div>
+
+            <div id="slide-2" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 3: Cấu trúc bài viết</h2>
+                <p class="slide-content">Một bài viết Writing Task 1 hiệu quả thường có 4 đoạn:</p>
+                <ul class="list-decimal list-inside slide-content">
+                    <li>**Introduction:** Viết lại đề bài (paraphrase) để giới thiệu chủ đề của biểu đồ.</li>
+                    <li>**Overview:** Tóm tắt những đặc điểm chính, xu hướng nổi bật nhất mà không sử dụng số liệu cụ thể. Đây là đoạn quan trọng nhất.</li>
+                    <li>**Body Paragraph 1:** Mô tả chi tiết một hoặc hai đặc điểm chính.</li>
+                    <li>**Body Paragraph 2:** Mô tả chi tiết các đặc điểm còn lại, so sánh và đối chiếu các số liệu.</li>
+                </ul>
+            </div>
+
+            <div id="slide-3" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 4: Ngôn ngữ mô tả xu hướng</h2>
+                <p class="slide-content">Sử dụng các từ vựng đa dạng để miêu tả xu hướng:</p>
+                <ul class="list-disc list-inside slide-content">
+                    <li>**Tăng:** `increased`, `rose`, `climbed`, `grew`, `went up`.</li>
+                    <li>**Giảm:** `decreased`, `fell`, `dropped`, `declined`, `went down`.</li>
+                    <li>**Ổn định:** `remained stable`, `stayed constant`, `remained unchanged`.</li>
+                    <li>**Cao nhất/Thấp nhất:** `peaked at`, `reached its highest point`, `hit a low of`.</li>
+                </ul>
+            </div>
+
+            <div id="slide-4" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 5: Ngôn ngữ so sánh</h2>
+                <p class="slide-content">Sử dụng các cụm từ này để so sánh các đối tượng:</p>
+                <ul class="list-disc list-inside slide-content">
+                    <li>`A was significantly higher than B.`</li>
+                    <li>`A accounted for the largest share, while B had the smallest share.`</li>
+                    <li>`In contrast to A, B showed a reverse trend.`</li>
+                    <li>`The number of A was almost double that of B.`</li>
+                </ul>
+            </div>
+
+            <div id="slide-5" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 6: Luyện tập 1 (Line Graph)</h2>
+                <p class="slide-content font-semibold text-blue-800">Chọn câu miêu tả đúng cho xu hướng chung của biểu đồ sau:</p>
+                <img src="https://placehold.co/600x300/e0e0e0/000000?text=Line+Graph+of+Sales" alt="Line Graph of Sales" class="chart-image">
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Chọn câu Overview phù hợp nhất.</p>
+                    <div id="quiz-1-options" class="mb-4">
+                        <input type="radio" name="quiz1" id="q1o1" value="A" class="option-input"><label for="q1o1" class="option-label">A. The sales of product A increased sharply, while product B's sales remained stable.</label>
+                        <input type="radio" name="quiz1" id="q1o2" value="B" class="option-input"><label for="q1o2" class="option-label">B. Overall, both products experienced an upward trend in sales, though with some fluctuations.</label>
+                        <input type="radio" name="quiz1" id="q1o3" value="C" class="option-input"><label for="q1o3" class="option-label">C. The sales of product A were 100 units in 2010.</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="1" data-answer="B">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-1"></div>
+                </div>
+            </div>
+
+            <div id="slide-6" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 7: Giải thích</h2>
+                <p class="slide-content">**Đáp án đúng là B.**</p>
+                <ul class="list-disc list-inside slide-content">
+                    <li>Câu A quá chi tiết và có thể không bao quát hết biểu đồ.</li>
+                    <li>Câu B tóm tắt xu hướng chung của cả hai sản phẩm mà không dùng số liệu cụ thể, rất phù hợp cho Overview.</li>
+                    <li>Câu C chỉ là một số liệu chi tiết, không phải là Overview.</li>
+                </ul>
+            </div>
+
+            <div id="slide-7" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 8: Luyện tập 2 (Bar Chart)</h2>
+                <p class="slide-content font-semibold text-blue-800">Chọn câu so sánh đúng cho biểu đồ sau:</p>
+                <img src="https://placehold.co/600x300/e0e0e0/000000?text=Bar+Chart+of+Student+Hobbies" alt="Bar Chart of Student Hobbies" class="chart-image">
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Giả sử cột "Reading" là 30% và cột "Sports" là 60%. Câu nào đúng?</p>
+                    <div id="quiz-2-options" class="mb-4">
+                        <input type="radio" name="quiz2" id="q2o1" value="A" class="option-input"><label for="q2o1" class="option-label">A. The percentage of students who like reading was double that of sports.</label>
+                        <input type="radio" name="quiz2" id="q2o2" value="B" class="option-input"><label for="q2o2" class="option-label">B. Sports was less popular than reading among students.</label>
+                        <input type="radio" name="quiz2" id="q2o3" value="C" class="option-input"><label for="q2o3" class="option-label">C. The number of students who liked sports was twice as high as those who liked reading.</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="2" data-answer="C">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-2"></div>
+                </div>
+            </div>
+
+            <div id="slide-8" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 9: Giải thích</h2>
+                <p class="slide-content">**Đáp án đúng là C.**</p>
+                <ul class="list-disc list-inside slide-content">
+                    <li>Vì 60% gấp đôi 30%, nên câu C sử dụng cụm từ "twice as high as" là chính xác.</li>
+                    <li>Câu A nói ngược lại và câu B cũng sai.</li>
+                </ul>
+            </div>
+
+            <div id="slide-9" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 10: Luyện tập 3 (Pie Chart)</h2>
+                <p class="slide-content font-semibold text-blue-800">Chọn câu miêu tả đúng cho biểu đồ sau:</p>
+                <img src="https://placehold.co/600x300/e0e0e0/000000?text=Pie+Chart+of+Household+Expenses" alt="Pie Chart of Household Expenses" class="chart-image">
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Giả sử "Food" chiếm 40%, "Housing" chiếm 30%. Câu nào đúng?</p>
+                    <div id="quiz-3-options" class="mb-4">
+                        <input type="radio" name="quiz3" id="q3o1" value="A" class="option-input"><label for="q3o1" class="option-label">A. The proportion of income spent on food was the most significant expense.</label>
+                        <input type="radio" name="quiz3" id="q3o2" value="B" class="option-input"><label for="q3o2" class="option-label">B. Food and Housing together accounted for over 50% of the total expenses.</label>
+                        <input type="radio" name="quiz3" id="q3o3" value="C" class="option-input"><label for="q3o3" class="option-label">C. Both A and B are correct.</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="3" data-answer="C">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-3"></div>
+                </div>
+            </div>
+
+            <div id="slide-10" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 11: Giải thích</h2>
+                <p class="slide-content">**Đáp án đúng là C.**</p>
+                <ul class="list-disc list-inside slide-content">
+                    <li>"Food" (40%) chiếm tỷ lệ lớn nhất, nên câu A đúng.</li>
+                    <li>Tổng "Food" và "Housing" là 40% + 30% = 70%, lớn hơn 50%, nên câu B cũng đúng.</li>
+                </ul>
+            </div>
+
+            <div id="slide-11" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 12: Lỗi phổ biến cần tránh</h2>
+                <p class="slide-content">Để đạt điểm cao, hãy tránh các lỗi sau:</p>
+                <ul class="list-decimal list-inside slide-content">
+                    <li>**Đưa ý kiến cá nhân:** Không bao giờ viết "In my opinion..." hoặc "This is a great achievement..."</li>
+                    <li>**Chỉ liệt kê số liệu:** Phải nhóm và so sánh các số liệu, không chỉ viết từng số liệu một.</li>
+                    <li>**Không có Overview:** Đây là phần quan trọng nhất để đạt band điểm cao.</li>
+                    <li>**Mô tả sai:** Không mô tả những gì không có trong biểu đồ.</li>
+                </ul>
+            </div>
+
+            <div id="slide-12" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 13: Tổng kết</h2>
+                <p class="final-message">🎉 Chúc mừng! Bạn đã hoàn thành bài giảng về IELTS Writing Task 1.</p>
+                <p class="slide-content">Hãy nhớ luyện tập thường xuyên để thành thạo việc viết Introduction, Overview và Body Paragraphs một cách hiệu quả nhé!</p>
+                <button id="restart-lesson-button" class="button restart-button w-full mt-8">Học Lại Bài Giảng</button>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center mt-8">
+            <button id="prev-slide-button" class="button lesson-nav-button" disabled>Slide Trước</button>
+            <span id="slide-indicator" class="text-lg font-semibold text-gray-700">Slide 1 / 13</span>
+            <button id="next-slide-button" class="button lesson-nav-button">Slide Tiếp Theo</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.lesson-slide');
+        const prevButton = document.getElementById('prev-slide-button');
+        const nextButton = document.getElementById('next-slide-button');
+        const slideIndicator = document.getElementById('slide-indicator');
+        const restartLessonButton = document.getElementById('restart-lesson-button');
+        const totalLessonSlides = slides.length - 1;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.add('hidden');
+                if (i === index) {
+                    slide.classList.remove('hidden');
+                }
+            });
+
+            prevButton.disabled = (index === 0);
+            
+            if (index < totalLessonSlides) {
+                nextButton.classList.remove('hidden');
+            } else {
+                nextButton.classList.add('hidden');
+            }
+
+            if (index < totalLessonSlides) {
+                slideIndicator.textContent = `Slide ${index + 1} / ${totalLessonSlides}`;
+            } else {
+                slideIndicator.textContent = `Hoàn thành!`;
+            }
+        }
+
+        prevButton.addEventListener('click', () => {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                showSlide(currentSlideIndex);
+            }
+        });
+
+        nextButton.addEventListener('click', () => {
+            if (currentSlideIndex < totalLessonSlides) {
+                currentSlideIndex++;
+                showSlide(currentSlideIndex);
+            }
+        });
+
+        restartLessonButton.addEventListener('click', () => {
+            currentSlideIndex = 0;
+            showSlide(currentSlideIndex);
+            document.querySelectorAll('.interactive-section input').forEach(input => {
+                input.disabled = false;
+                input.checked = false;
+            });
+            document.querySelectorAll('.feedback-message').forEach(feedback => {
+                feedback.classList.add('hidden');
+                feedback.textContent = '';
+                feedback.classList.remove('feedback-correct', 'feedback-incorrect');
+            });
+            document.querySelectorAll('.quiz-check-button').forEach(button => {
+                button.disabled = true;
+                button.classList.remove('hidden');
+            });
+        });
+
+        document.querySelectorAll('.quiz-check-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const quizId = e.target.dataset.quizId;
+                const correctAnswer = e.target.dataset.answer;
+                const feedbackDiv = document.getElementById(`feedback-${quizId}`);
+                const selectedOption = document.querySelector(`input[name="quiz${quizId}"]:checked`);
+                
+                feedbackDiv.classList.remove('hidden', 'feedback-correct', 'feedback-incorrect');
+                
+                if (selectedOption && selectedOption.value === correctAnswer) {
+                    feedbackDiv.classList.add('feedback-correct');
+                    feedbackDiv.textContent = 'Chính xác! 🎉';
+                    
+                    e.target.disabled = true;
+                    setTimeout(() => {
+                        currentSlideIndex++;
+                        showSlide(currentSlideIndex);
+                    }, 1500);
+                } else {
+                    feedbackDiv.classList.add('feedback-incorrect');
+                    feedbackDiv.textContent = 'Chưa đúng, hãy thử lại!';
+                }
+            });
+        });
+
+        document.querySelectorAll('.interactive-section input[type="radio"]').forEach(input => {
+            input.addEventListener('change', (e) => {
+                const quizId = e.target.name.replace('quiz', '');
+                const checkButton = document.querySelector(`.quiz-check-button[data-quiz-id="${quizId}"]`);
+                if (checkButton) {
+                    checkButton.disabled = false;
+                }
+            });
+        });
+
+        document.querySelectorAll('.quiz-check-button').forEach(button => {
+            button.disabled = true;
+        });
+
+        showSlide(currentSlideIndex);
+    </script>
+</body>
+</html>
